@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanthex Security | Penetration Testing & Social Engineering</title>
+<meta name="description" content="Penetration testing and social engineering assessments: internal, external, web, mobile, API and cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 48 48"><path d="M24 3.5 41.5 13.5v21L24 44.5 6.5 34.5v-21Z" fill="#0B1F3A" stroke="#0B1F3A" stroke-width="3" stroke-linejoin="round"/><path d="M15 16.5 24 32.5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><path d="M24 32.5 33 16.5" fill="none" stroke="#14B8A6" stroke-width="4.6" stroke-linecap="round"/></symbol>
+    <symbol id="logo-rev" viewBox="0 0 48 48"><path d="M24 3.5 41.5 13.5v21L24 44.5 6.5 34.5v-21Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M15 16.5 24 32.5" fill="none" stroke="#0B1F3A" stroke-width="4.6" stroke-linecap="round"/><path d="M24 32.5 33 16.5" fill="none" stroke="#14B8A6" stroke-width="4.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M9 14l-2 1.5L9 17M15 14l2 1.5-2 1.5"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 9.5 4.3 4.3 0 0 0 7 18z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><path d="M12 19.5h.01"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-hook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11a4 4 0 1 1-8 0v-2"/><path d="M2 14l2-2 2 2"/><circle cx="12" cy="3" r="1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9L9.5 7z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-gov" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M6 21V11M18 21V11M10 21v-6h4v6M3 11h18L12 4z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.5h11l2-8H6.6"/></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 11M12 10l5 11M8.5 17.5h7"/><circle cx="12" cy="8" r="2"/><path d="M7.5 3.5a7 7 0 0 0 0 9M16.5 3.5a7 7 0 0 1 0 9"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h2"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></symbol>
+  </defs>
+</svg>
+
+<div class="util">
+  <div class="wrap">
+    <div class="util-l">
+      <span><svg width="14" height="14"><use href="#i-mail"/></svg>info@vanthex.com.tr</span>
+      <span><svg width="14" height="14"><use href="#i-phone"/></svg>+90 (212) 000 00 00</span>
+    </div>
+    <div class="util-r">
+      <div class="social">
+        <a href="#" aria-label="LinkedIn"><svg width="15" height="15"><use href="#i-in"/></svg></a>
+        <a href="#" aria-label="X"><svg width="14" height="14"><use href="#i-x"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="16" height="16"><use href="#i-yt"/></svg></a>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav" style="position:static">
+    <a href="#top" class="brand" aria-label="Vanthex Security">
+      <svg><use href="#logo"/></svg>
+      <span>VANTHEX<small>Security</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <div class="has-mega">
+        <button type="button" aria-haspopup="true"><span data-i18n="nav.services">Services</span><svg width="14" height="14"><use href="#i-chev"/></svg></button>
+        <div class="mega">
+          <div class="wrap mega-in">
+            <div class="mega-feature">
+              <b data-i18n="mega.ft">Not sure which test you need?</b>
+              <p data-i18n="mega.fd">Tell us about your environment and we'll recommend the right scope in a free 30-minute call.</p>
+              <a href="#contact" class="more"><span data-i18n="band.cta">Book a scoping call</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div>
+              <h6 data-i18n="pt.title">Penetration Testing</h6>
+              <ul>
+                <li><a href="services/internal-network.html"><svg width="16" height="16"><use href="#i-network"/></svg><span data-i18n="pt.int.t">Internal Network</span></a></li>
+                <li><a href="services/external-network.html"><svg width="16" height="16"><use href="#i-globe"/></svg><span data-i18n="pt.ext.t">External Network</span></a></li>
+                <li><a href="services/web-application.html"><svg width="16" height="16"><use href="#i-browser"/></svg><span data-i18n="pt.web.t">Web Application</span></a></li>
+                <li><a href="services/mobile-application.html"><svg width="16" height="16"><use href="#i-mobile"/></svg><span data-i18n="pt.mob.t">Mobile Application</span></a></li>
+                <li><a href="services/api-security.html"><svg width="16" height="16"><use href="#i-api"/></svg><span data-i18n="pt.api.t">API Security</span></a></li>
+                <li><a href="services/cloud-security.html"><svg width="16" height="16"><use href="#i-cloud"/></svg><span data-i18n="pt.cld.t">Cloud Security</span></a></li>
+                <li><a href="services/wireless-network.html"><svg width="16" height="16"><use href="#i-wifi"/></svg><span data-i18n="pt.wif.t">Wireless Network</span></a></li>
+                <li><a href="services/dos-ddos.html"><svg width="16" height="16"><use href="#i-bolt"/></svg><span data-i18n="pt.dos.t">DoS / DDoS Resilience</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <h6 data-i18n="se.title">Social Engineering &amp; Awareness</h6>
+              <ul>
+                <li><a href="services/phishing-simulation.html"><svg width="16" height="16"><use href="#i-mail"/></svg><span data-i18n="se.ph.t">Phishing Simulation</span></a></li>
+                <li><a href="services/spear-phishing.html"><svg width="16" height="16"><use href="#i-hook"/></svg><span data-i18n="se.sp.t">Spear Phishing</span></a></li>
+                <li><a href="services/vishing.html"><svg width="16" height="16"><use href="#i-phone"/></svg><span data-i18n="se.vi.t">Vishing &amp; Pretexting</span></a></li>
+                <li><a href="services/security-awareness-training.html"><svg width="16" height="16"><use href="#i-grad"/></svg><span data-i18n="se.aw.t">Awareness Training</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <h6 data-i18n="mega.reg">By Regulation</h6>
+              <ul>
+                <li><a href="#compliance">PCI DSS</a></li>
+                <li><a href="#compliance">ISO/IEC 27001</a></li>
+                <li><a href="#compliance" data-i18n="reg.bddk.s">BDDK (Banking)</a></li>
+                <li><a href="#compliance" data-i18n="reg.cb.s">Presidential DTO Guide</a></li>
+                <li><a href="#compliance" data-i18n="reg.kvkk.s">KVKK / GDPR</a></li>
+                <li><a href="#compliance">DORA</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#compliance" data-i18n="nav.comp">Compliance</a>
+      <a href="#industries" data-i18n="nav.ind">Industries</a>
+      <a href="#resources" data-i18n="nav.res">Resources</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Request a Quote</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="i-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="grp" data-i18n="pt.title">Penetration Testing</div>
+    <a href="services/internal-network.html" data-i18n="pt.int.t">Internal Network</a>
+    <a href="services/external-network.html" data-i18n="pt.ext.t">External Network</a>
+    <a href="services/web-application.html" data-i18n="pt.web.t">Web Application</a>
+    <a href="services/mobile-application.html" data-i18n="pt.mob.t">Mobile Application</a>
+    <a href="services/api-security.html" data-i18n="pt.api.t">API Security</a>
+    <a href="services/cloud-security.html" data-i18n="pt.cld.t">Cloud Security</a>
+    <a href="services/wireless-network.html" data-i18n="pt.wif.t">Wireless Network</a>
+    <a href="services/dos-ddos.html" data-i18n="pt.dos.t">DoS / DDoS Resilience</a>
+    <div class="grp" data-i18n="se.title">Social Engineering &amp; Awareness</div>
+    <a href="services/phishing-simulation.html" data-i18n="se.ph.t">Phishing Simulation</a>
+    <a href="services/spear-phishing.html" data-i18n="se.sp.t">Spear Phishing</a>
+    <a href="services/vishing.html" data-i18n="se.vi.t">Vishing &amp; Pretexting</a>
+    <a href="services/security-awareness-training.html" data-i18n="se.aw.t">Awareness Training</a>
+    <div class="grp" data-i18n="nav.more">More</div>
+    <a href="#compliance" data-i18n="nav.comp">Compliance</a>
+    <a href="#industries" data-i18n="nav.ind">Industries</a>
+    <a href="#resources" data-i18n="nav.res">Resources</a>
+    <a href="#contact" data-i18n="nav.cta">Request a Quote</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Offensive security services</span></span>
+        <h1><span data-i18n="hero.t1">Find your weaknesses</span><br><span class="hl" data-i18n="hero.t2">before attackers do.</span></h1>
+        <p class="lead" data-i18n="hero.lead">Penetration testing and social engineering assessments that show you how a real attacker would get in, and give your team a clear, prioritised path to fix it.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn btn-primary"><span data-i18n="hero.cta1">Talk to an expert</span><svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+          <a href="#services" class="btn btn-glass" data-i18n="hero.cta2">Explore services</a>
+        </div>
+        <div class="trust">
+          <span><svg width="18" height="18"><use href="#i-check"/></svg><span data-i18n="hero.b1">Manual, expert-led testing</span></span>
+          <span><svg width="18" height="18"><use href="#i-check"/></svg><span data-i18n="hero.b2">Free retest included</span></span>
+          <span><svg width="18" height="18"><use href="#i-check"/></svg><span data-i18n="hero.b3">Standards-aligned reporting</span></span>
+        </div>
+      </div>
+      <div class="surface-wrap">
+        <div class="surface" role="navigation" aria-label="Attack surface">
+          <svg class="spokes" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" class="orbit"/>
+            <circle cx="50" cy="50" r="27" class="orbit inner"/>
+            <path d="M50 50L50 8M50 50L72.7 14.7M50 50L88.2 32.6M50 50L91.6 56M50 50L81.7 77.5M50 50L61.8 90.3M50 50L38.2 90.3M50 50L18.3 77.5M50 50L8.4 56M50 50L11.8 32.6M50 50L27.3 14.7"/>
+          </svg>
+          <div class="sweep" aria-hidden="true"></div>
+          <div class="core"><svg><use href="#logo-rev"/></svg></div>
+          <a class="node" style="--a:-90deg;--d:0s" href="services/internal-network.html"><span class="dot"><svg width="18" height="18"><use href="#i-network"/></svg></span><b data-i18n="map.int">Internal</b></a>
+          <a class="node" style="--a:-57.3deg;--d:0.4s" href="services/external-network.html"><span class="dot"><svg width="18" height="18"><use href="#i-globe"/></svg></span><b data-i18n="map.ext">External</b></a>
+          <a class="node" style="--a:-24.5deg;--d:0.7s" href="services/web-application.html"><span class="dot"><svg width="18" height="18"><use href="#i-browser"/></svg></span><b data-i18n="map.web">Web App</b></a>
+          <a class="node" style="--a:8.2deg;--d:1s" href="services/mobile-application.html"><span class="dot"><svg width="18" height="18"><use href="#i-mobile"/></svg></span><b data-i18n="map.mob">Mobile</b></a>
+          <a class="node" style="--a:40.9deg;--d:1.4s" href="services/api-security.html"><span class="dot"><svg width="18" height="18"><use href="#i-api"/></svg></span><b>API</b></a>
+          <a class="node" style="--a:73.6deg;--d:1.8s" href="services/cloud-security.html"><span class="dot"><svg width="18" height="18"><use href="#i-cloud"/></svg></span><b data-i18n="map.cld">Cloud</b></a>
+          <a class="node" style="--a:106.4deg;--d:2.1s" href="services/wireless-network.html"><span class="dot"><svg width="18" height="18"><use href="#i-wifi"/></svg></span><b>Wi-Fi</b></a>
+          <a class="node" style="--a:139.1deg;--d:2.4s" href="services/dos-ddos.html"><span class="dot"><svg width="18" height="18"><use href="#i-bolt"/></svg></span><b>DDoS</b></a>
+          <a class="node se" style="--a:171.8deg;--d:2.8s" href="services/phishing-simulation.html"><span class="dot"><svg width="18" height="18"><use href="#i-mail"/></svg></span><b data-i18n="map.ph">Phishing</b></a>
+          <a class="node se" style="--a:204.5deg;--d:3.2s" href="services/spear-phishing.html"><span class="dot"><svg width="18" height="18"><use href="#i-hook"/></svg></span><b data-i18n="map.sp">Spear Phishing</b></a>
+          <a class="node se" style="--a:237.3deg;--d:3.5s" href="services/vishing.html"><span class="dot"><svg width="18" height="18"><use href="#i-phone"/></svg></span><b>Vishing</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <p class="strip-label"><span class="bar" aria-hidden="true"></span><span data-i18n="strip.t">Methodology aligned with</span></p>
+      <ul class="std-list">
+        <li><span class="si"><svg width="18" height="18"><use href="#i-browser"/></svg></span><span><b>OWASP</b><small data-i18n="std.1">Web, API &amp; mobile testing</small></span></li>
+        <li><span class="si"><svg width="18" height="18"><use href="#i-doc"/></svg></span><span><b>PTES</b><small data-i18n="std.2">Test execution standard</small></span></li>
+        <li><span class="si"><svg width="18" height="18"><use href="#i-target"/></svg></span><span><b>MITRE ATT&amp;CK</b><small data-i18n="std.3">Adversary tactics &amp; techniques</small></span></li>
+        <li><span class="si"><svg width="18" height="18"><use href="#i-lock"/></svg></span><span><b>NIST SP 800-115</b><small data-i18n="std.4">Technical testing guide</small></span></li>
+        <li><span class="si"><svg width="18" height="18"><use href="#i-hand"/></svg></span><span><b>CVSS</b><small data-i18n="std.5">Vulnerability scoring</small></span></li>
+        <li><span class="si"><svg width="18" height="18"><use href="#i-gov"/></svg></span><span><b>TSE TS 13638</b><small data-i18n="std.6">Turkish pentest standard</small></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="svc.kicker">What we do</div>
+        <h2 data-i18n="svc.title">Security testing across your entire attack surface</h2>
+        <p data-i18n="svc.lead">From your perimeter to your people, we test the paths attackers actually use.</p>
+        <a class="dl-card" href="downloads/Vanthex_Service-Catalogue_EN.pdf" data-href-en="downloads/Vanthex_Service-Catalogue_EN.pdf" data-href-tr="downloads/Vanthex_Hizmet-Katalogu_TR.pdf" download>
+          <span class="dl-ic"><svg width="26" height="26"><use href="#i-doc"/></svg><b>PDF</b></span>
+          <span class="dl-txt"><strong data-i18n="dl.title">Service Catalogue 2026</strong><small data-i18n="dl.sub">All 12 services, methodology and compliance on 18 pages</small></span>
+          <span class="dl-go"><svg width="18" height="18"><use href="#i-download"/></svg><span data-i18n="dl.cat">Download</span></span>
+        </a>
+      </div>
+
+      <div class="group">
+        <div class="group-title">
+          <span class="ic blue"><svg width="22" height="22"><use href="#i-target"/></svg></span>
+          <div><h3 data-i18n="pt.title">Penetration Testing</h3><p data-i18n="pt.lead">Black, grey and white-box assessments tailored to your environment.</p></div>
+        </div>
+        <div class="cards c4">
+          <article class="card" id="svc-int">
+            <span class="ic blue"><svg width="20" height="20"><use href="#i-network"/></svg></span>
+            <h4 data-i18n="pt.int.t">Internal Network</h4>
+            <p data-i18n="pt.int.d">Simulates an attacker or malicious insider already inside your network.</p>
+            <ul><li data-i18n="pt.int.l1">Active Directory attacks</li><li data-i18n="pt.int.l2">Lateral movement &amp; privilege escalation</li><li data-i18n="pt.int.l3">Network segmentation review</li></ul>
+            <a href="services/internal-network.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card" id="svc-ext">
+            <span class="ic blue"><svg width="20" height="20"><use href="#i-globe"/></svg></span>
+            <h4 data-i18n="pt.ext.t">External Network</h4>
+            <p data-i18n="pt.ext.d">Tests everything exposed to the internet, the way an outside attacker sees it.</p>
+            <ul><li data-i18n="pt.ext.l1">Attack surface discovery</li><li data-i18n="pt.ext.l2">Firewall, VPN &amp; mail gateways</li><li data-i18n="pt.ext.l3">Exposed services &amp; misconfigurations</li></ul>
+            <a href="services/external-network.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card" id="svc-web">
+            <span class="ic blue"><svg width="20" height="20"><use href="#i-browser"/></svg></span>
+            <h4 data-i18n="pt.web.t">Web Application</h4>
+            <p data-i18n="pt.web.d">In-depth testing of your web apps against OWASP Top 10 and business logic flaws.</p>
+            <ul><li data-i18n="pt.web.l1">Authentication &amp; session management</li><li data-i18n="pt.web.l2">Injection, XSS, SSRF</li><li data-i18n="pt.web.l3">Business logic abuse</li></ul>
+            <a href="services/web-application.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card" id="svc-mob">
+            <span class="ic blue"><svg width="20" height="20"><use href="#i-mobile"/></svg></span>
+            <h4 data-i18n="pt.mob.t">Mobile Application</h4>
+            <p data-i18n="pt.mob.d">iOS and Android testing based on OWASP MASVS, from the binary to the backend.</p>
+            <ul><li data-i18n="pt.mob.l1">Static &amp; dynamic analysis</li><li data-i18n="pt.mob.l2">Insecure data storage</li><li data-i18n="pt.mob.l3">Certificate pinning &amp; root/jailbreak bypass</li></ul>
+            <a href="services/mobile-application.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card" id="svc-api">
+            <span class="ic blue"><svg width="20" height="20"><use href="#i-api"/></svg></span>
+            <h4 data-i18n="pt.api.t">API Security</h4>
+            <p data-i18n="pt.api.d">REST, GraphQL and SOAP testing aligned with the OWASP API Security Top 10.</p>
+            <ul><li data-i18n="pt.api.l1">Broken object &amp; function-level authorisation</li><li data-i18n="pt.api.l2">Rate limiting &amp; mass assignment</li><li data-i18n="pt.api.l3">Token &amp; key handling</li></ul>
+            <a href="services/api-security.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card" id="svc-cld">
+            <span class="ic blue"><svg width="20" height="20"><use href="#i-cloud"/></svg></span>
+            <h4 data-i18n="pt.cld.t">Cloud Security</h4>
+            <p data-i18n="pt.cld.d">Configuration and attack-path review for AWS, Azure and Google Cloud.</p>
+            <ul><li data-i18n="pt.cld.l1">IAM &amp; privilege escalation paths</li><li data-i18n="pt.cld.l2">Storage &amp; network exposure</li><li data-i18n="pt.cld.l3">Container &amp; Kubernetes security</li></ul>
+            <a href="services/cloud-security.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card" id="svc-wif">
+            <span class="ic blue"><svg width="20" height="20"><use href="#i-wifi"/></svg></span>
+            <h4 data-i18n="pt.wif.t">Wireless Network</h4>
+            <p data-i18n="pt.wif.d">Tests whether an attacker within range can get onto your network over Wi-Fi.</p>
+            <ul><li data-i18n="pt.wif.l1">WPA2/WPA3 &amp; 802.1X attacks</li><li data-i18n="pt.wif.l2">Evil twin &amp; rogue access points</li><li data-i18n="pt.wif.l3">Guest network isolation</li></ul>
+            <a href="services/wireless-network.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card" id="svc-dos">
+            <span class="ic blue"><svg width="20" height="20"><use href="#i-bolt"/></svg></span>
+            <h4 data-i18n="pt.dos.t">DoS / DDoS Resilience</h4>
+            <p data-i18n="pt.dos.d">Controlled attack simulations that show how your services hold up under load.</p>
+            <ul><li data-i18n="pt.dos.l1">Volumetric &amp; protocol floods</li><li data-i18n="pt.dos.l2">Application-layer (L7) attacks</li><li data-i18n="pt.dos.l3">DDoS protection &amp; bypass checks</li></ul>
+            <a href="services/dos-ddos.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">
+          <span class="ic teal"><svg width="22" height="22"><use href="#i-users"/></svg></span>
+          <div><h3 data-i18n="se.title">Social Engineering &amp; Awareness</h3><p data-i18n="se.lead">Your people are part of your attack surface. We measure and strengthen them.</p></div>
+        </div>
+        <div class="cards c4">
+          <article class="card teal" id="svc-ph">
+            <span class="ic teal"><svg width="20" height="20"><use href="#i-mail"/></svg></span>
+            <h4 data-i18n="se.ph.t">Phishing Simulation</h4>
+            <p data-i18n="se.ph.d">Realistic email campaigns that measure click, credential-submission and reporting rates.</p>
+            <ul><li data-i18n="se.ph.l1">Custom scenarios &amp; landing pages</li><li data-i18n="se.ph.l2">Department-level metrics</li><li data-i18n="se.ph.l3">Repeat campaigns to track progress</li></ul>
+            <a href="services/phishing-simulation.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card teal" id="svc-sp">
+            <span class="ic teal"><svg width="20" height="20"><use href="#i-hook"/></svg></span>
+            <h4 data-i18n="se.sp.t">Spear Phishing</h4>
+            <p data-i18n="se.sp.d">Targeted campaigns against high-value roles, built from open-source intelligence.</p>
+            <ul><li data-i18n="se.sp.l1">OSINT-based pretexts</li><li data-i18n="se.sp.l2">Executive &amp; finance targeting</li><li data-i18n="se.sp.l3">Email security control testing</li></ul>
+            <a href="services/spear-phishing.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card teal" id="svc-vi">
+            <span class="ic teal"><svg width="20" height="20"><use href="#i-phone"/></svg></span>
+            <h4 data-i18n="se.vi.t">Vishing &amp; Pretexting</h4>
+            <p data-i18n="se.vi.d">Phone and in-person scenarios that test help desk and verification procedures.</p>
+            <ul><li data-i18n="se.vi.l1">Help desk impersonation</li><li data-i18n="se.vi.l2">Identity verification checks</li><li data-i18n="se.vi.l3">Awareness training &amp; report</li></ul>
+            <a href="services/vishing.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card teal" id="svc-aw">
+            <span class="ic teal"><svg width="20" height="20"><use href="#i-grad"/></svg></span>
+            <h4 data-i18n="se.aw.t">Awareness Training</h4>
+            <p data-i18n="se.aw.d">Live, scenario-based training on phishing and password security, with a quiz.</p>
+            <ul><li data-i18n="se.aw.l1">Real cases &amp; live demos</li><li data-i18n="se.aw.l2">Phishing, MFA &amp; password security</li><li data-i18n="se.aw.l3">Quiz &amp; audit evidence (PCI DSS 12.6)</li></ul>
+            <a href="services/security-awareness-training.html" class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section id="compliance" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="comp.kicker">Compliance</div>
+        <h2 data-i18n="comp.title">Testing that supports your regulatory obligations</h2>
+        <p data-i18n="comp.lead">Many frameworks require regular penetration testing. We scope each engagement and structure the report so it can be used as audit evidence.</p>
+      </div>
+      <div class="comp">
+        <div class="reg"><span class="badge">PCI DSS</span><h4 data-i18n="reg.pci.t">Payment card industry</h4><p data-i18n="reg.pci.d">Internal, external and segmentation testing for cardholder data environments.</p></div>
+        <div class="reg"><span class="badge">ISO/IEC 27001</span><h4 data-i18n="reg.iso.t">Information security management</h4><p data-i18n="reg.iso.d">Technical vulnerability evidence for your ISMS controls and certification audits.</p></div>
+        <div class="reg"><span class="badge">BDDK</span><h4 data-i18n="reg.bddk.t">Banking regulation (Türkiye)</h4><p data-i18n="reg.bddk.d">Periodic penetration tests and reporting for banks and financial institutions.</p></div>
+        <div class="reg"><span class="badge">CBDDO</span><h4 data-i18n="reg.cb.t">Information &amp; Communication Security Guide</h4><p data-i18n="reg.cb.d">Testing to support the Presidential Digital Transformation Office guide for public and critical infrastructure.</p></div>
+        <div class="reg"><span class="badge">KVKK / GDPR</span><h4 data-i18n="reg.kvkk.t">Personal data protection</h4><p data-i18n="reg.kvkk.d">Evidence of the technical measures you take to protect personal data.</p></div>
+        <div class="reg"><span class="badge">SWIFT CSP</span><h4 data-i18n="reg.swift.t">SWIFT Customer Security Programme</h4><p data-i18n="reg.swift.d">Scenario-based testing of your SWIFT-related infrastructure.</p></div>
+        <div class="reg"><span class="badge">DORA</span><h4 data-i18n="reg.dora.t">EU Digital Operational Resilience Act</h4><p data-i18n="reg.dora.d">Resilience testing for financial entities operating in the EU.</p></div>
+        <div class="reg"><span class="badge">TSE</span><h4 data-i18n="reg.tse.t">TSE penetration test standards</h4><p data-i18n="reg.tse.d">Reporting aligned with TS 13638 requirements.</p></div>
+      </div>
+      <p class="note" data-i18n="comp.note">Scope and frequency depend on the regulation and your organisation; we confirm requirements with you during scoping.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="pr.kicker">How we work</div>
+        <h2 data-i18n="pr.title">A PTES-based process, from scoping to retest</h2>
+        <p data-i18n="pr.lead">Every penetration test follows the seven phases of the Penetration Testing Execution Standard (PTES), plus a retest once you have fixed the findings. Results are repeatable, comparable and ready for your auditors.</p>
+      </div>
+      <div class="steps ptes">
+        <div class="step"><span class="n">01</span><span class="ptes-tag">PTES · Pre-engagement</span><h4 data-i18n="pr.p1.t">Scoping &amp; authorisation</h4><p data-i18n="pr.p1.d">Scope, rules of engagement, test windows, contacts and written authorisation are agreed before any testing starts.</p></div>
+        <div class="step"><span class="n">02</span><span class="ptes-tag">PTES · Intelligence Gathering</span><h4 data-i18n="pr.p2.t">Intelligence gathering</h4><p data-i18n="pr.p2.d">We collect information about the targets from public sources and active discovery.</p></div>
+        <div class="step"><span class="n">03</span><span class="ptes-tag">PTES · Threat Modeling</span><h4 data-i18n="pr.p3.t">Threat modelling</h4><p data-i18n="pr.p3.d">We identify your critical assets and the attackers and paths most likely to reach them.</p></div>
+        <div class="step"><span class="n">04</span><span class="ptes-tag">PTES · Vulnerability Analysis</span><h4 data-i18n="pr.p4.t">Vulnerability analysis</h4><p data-i18n="pr.p4.d">Automated and manual testing uncovers weaknesses; false positives are removed by hand.</p></div>
+        <div class="step"><span class="n">05</span><span class="ptes-tag">PTES · Exploitation</span><h4 data-i18n="pr.p5.t">Exploitation</h4><p data-i18n="pr.p5.d">Confirmed weaknesses are exploited safely to prove real impact. Critical findings are reported immediately.</p></div>
+        <div class="step"><span class="n">06</span><span class="ptes-tag">PTES · Post-Exploitation</span><h4 data-i18n="pr.p6.t">Post-exploitation</h4><p data-i18n="pr.p6.d">We measure what a compromise is worth: data access, privilege escalation and further movement.</p></div>
+        <div class="step"><span class="n">07</span><span class="ptes-tag">PTES · Reporting</span><h4 data-i18n="pr.p7.t">Reporting</h4><p data-i18n="pr.p7.d">An executive summary for management and detailed technical findings with remediation for your team.</p></div>
+        <div class="step extra"><span class="n">08</span><span class="ptes-tag plus" data-i18n="pr.p8.k">Vanthex · Included</span><h4 data-i18n="pr.p8.t">Retest</h4><p data-i18n="pr.p8.d">After you remediate, we verify each fix and issue an updated report at no extra cost.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="industries" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="ind.kicker">Industries</div>
+        <h2 data-i18n="ind.title">Tailored to the risks of your sector</h2>
+        <p data-i18n="ind.lead">Each sector has its own systems, threats and regulators. We plan scenarios around them.</p>
+      </div>
+      <div class="ind">
+        <a href="#contact"><svg width="22" height="22"><use href="#i-bank"/></svg><span data-i18n="ind.fin">Banking &amp; Finance</span></a>
+        <a href="#contact"><svg width="22" height="22"><use href="#i-bolt"/></svg><span data-i18n="ind.energy">Energy &amp; Critical Infrastructure</span></a>
+        <a href="#contact"><svg width="22" height="22"><use href="#i-tower"/></svg><span data-i18n="ind.tel">Telecommunications</span></a>
+        <a href="#contact"><svg width="22" height="22"><use href="#i-chip"/></svg><span data-i18n="ind.tech">Technology &amp; SaaS</span></a>
+        <a href="#contact"><svg width="22" height="22"><use href="#i-health"/></svg><span data-i18n="ind.health">Healthcare</span></a>
+        <a href="#contact"><svg width="22" height="22"><use href="#i-gov"/></svg><span data-i18n="ind.pub">Public Sector</span></a>
+        <a href="#contact"><svg width="22" height="22"><use href="#i-cart"/></svg><span data-i18n="ind.ecom">Retail &amp; E-commerce</span></a>
+        <a href="#contact"><svg width="22" height="22"><use href="#i-factory"/></svg><span data-i18n="ind.mfg">Manufacturing &amp; Industry</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap why">
+      <div>
+        <div class="kicker" data-i18n="why.kicker">Why us</div>
+        <h2 data-i18n="why.title">Findings you can act on, not just a scanner output</h2>
+        <p style="color:var(--muted);font-size:17px;margin:0" data-i18n="why.lead">We focus on real risk to your business, and we stay with you until it is fixed.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item"><span class="ic blue"><svg width="20" height="20"><use href="#i-hand"/></svg></span><div><h4 data-i18n="why.i1.t">Manual-first testing</h4><p data-i18n="why.i1.d">Automated tools support our work; they don't replace experienced testers chaining vulnerabilities together.</p></div></div>
+        <div class="why-item"><span class="ic teal"><svg width="20" height="20"><use href="#i-doc"/></svg></span><div><h4 data-i18n="why.i2.t">Clear, prioritised reports</h4><p data-i18n="why.i2.d">Each finding includes risk rating, evidence, business impact and concrete remediation steps.</p></div></div>
+        <div class="why-item"><span class="ic blue"><svg width="20" height="20"><use href="#i-refresh"/></svg></span><div><h4 data-i18n="why.i3.t">Retest included</h4><p data-i18n="why.i3.d">We verify your fixes at no extra cost, so you can close findings with confidence.</p></div></div>
+        <div class="why-item"><span class="ic teal"><svg width="20" height="20"><use href="#i-lock"/></svg></span><div><h4 data-i18n="why.i4.t">Confidentiality by design</h4><p data-i18n="why.i4.d">NDA as standard, encrypted data handling and secure deletion of test data after the engagement.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources" class="alt">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><div class="kicker" data-i18n="res.kicker">Resource library</div><h2 data-i18n="res.title">Insights from the field</h2></div>
+        <a href="#" class="more"><span data-i18n="res.all">View all content</span><svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="res">
+        <a href="#" class="post">
+          <div class="thumb"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#0B1F3A"/><g stroke="#1D4ED8" stroke-opacity=".5"><path d="M0 120L80 70l90 40 90-70 140 50"/><path d="M0 140L90 100l80 20 100-50 130 30" stroke="#34D3BE" stroke-opacity=".6"/></g><g fill="#60A5FA"><circle cx="80" cy="70" r="4"/><circle cx="170" cy="110" r="4"/><circle cx="260" cy="40" r="4"/></g></svg></div>
+          <div class="post-b"><span class="type" data-i18n="res.r1.k">Report</span><h4 data-i18n="res.r1.t">Most common findings from our penetration tests</h4><p data-i18n="res.r1.d">An anonymised look at the weaknesses we see most often, and how to fix them.</p><span class="more"><span data-i18n="res.read">Read</span><svg width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a href="#" class="post">
+          <div class="thumb"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#EEF3FF"/><g fill="none" stroke="#1D4ED8" stroke-width="2"><rect x="150" y="30" width="100" height="70" rx="8"/><path d="M155 36l45 34 45-34"/></g><circle cx="262" cy="34" r="14" fill="#D93A3A"/><text x="262" y="39" fill="#fff" font-size="15" font-family="Inter" text-anchor="middle" font-weight="700">!</text></svg></div>
+          <div class="post-b"><span class="type" data-i18n="res.r2.k">Blog</span><h4 data-i18n="res.r2.t">How to read your phishing simulation results</h4><p data-i18n="res.r2.d">Click rate is only one metric. Here is what to measure instead.</p><span class="more"><span data-i18n="res.read">Read</span><svg width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a href="#" class="post">
+          <div class="thumb"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#E7F7F4"/><g fill="#0E9F8E" fill-opacity=".85"><rect x="120" y="90" width="22" height="40" rx="3"/><rect x="152" y="70" width="22" height="60" rx="3"/><rect x="184" y="50" width="22" height="80" rx="3"/><rect x="216" y="80" width="22" height="50" rx="3"/><rect x="248" y="35" width="22" height="95" rx="3"/></g></svg></div>
+          <div class="post-b"><span class="type" data-i18n="res.r3.k">Bulletin</span><h4 data-i18n="res.r3.t">Monthly security bulletin</h4><p data-i18n="res.r3.d">Critical vulnerabilities and attack trends from the past month, in one page.</p><span class="more"><span data-i18n="res.read">Read</span><svg width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="wrap" style="padding-top:80px">
+    <div class="band">
+      <div style="position:relative;z-index:1">
+        <h3 data-i18n="band.t">Not sure where to start?</h3>
+        <p data-i18n="band.d">Book a free scoping call and we'll help you choose the right assessment for your risk and budget.</p>
+      </div>
+      <a href="#contact" class="btn btn-primary"><span data-i18n="band.cta">Book a scoping call</span><svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <div class="kicker" data-i18n="ct.kicker">Contact</div>
+        <h2 data-i18n="ct.title">Let's talk about your security</h2>
+        <p style="color:var(--muted);font-size:17px;margin:0" data-i18n="ct.lead">Tell us about your environment and we'll get back to you within one business day with a tailored proposal.</p>
+        <div class="office">
+          <h5 data-i18n="ct.office">Istanbul office</h5>
+          <div><svg width="20" height="20"><use href="#i-pin"/></svg><span data-i18n="ct.addr">Istanbul, Türkiye</span></div>
+          <div><svg width="20" height="20"><use href="#i-phone"/></svg><span>+90 (212) 000 00 00</span></div>
+          <div><svg width="20" height="20"><use href="#i-mail"/></svg><span>info@vanthex.com.tr</span></div>
+        </div>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="row2">
+          <label><span data-i18n="f.name">Full name</span><input name="name" required autocomplete="name"></label>
+          <label><span data-i18n="f.company">Company</span><input name="company" autocomplete="organization"></label>
+        </div>
+        <div class="row2">
+          <label><span data-i18n="f.email">Work email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span data-i18n="f.phone">Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label><span data-i18n="f.service">Service of interest</span>
+          <select name="service">
+            <option data-i18n="opt.int">Internal Network Penetration Test</option>
+            <option data-i18n="opt.ext">External Network Penetration Test</option>
+            <option data-i18n="opt.web">Web Application Penetration Test</option>
+            <option data-i18n="opt.mob">Mobile Application Penetration Test</option>
+            <option data-i18n="opt.api">API Security Test</option>
+            <option data-i18n="opt.cld">Cloud Security Assessment</option>
+            <option data-i18n="opt.wif">Wireless Network Penetration Test</option>
+            <option data-i18n="opt.dos">DoS / DDoS Resilience Test</option>
+            <option data-i18n="opt.se">Social Engineering / Phishing</option>
+            <option data-i18n="opt.aw">Security Awareness Training</option>
+            <option data-i18n="opt.comp">Compliance-driven testing (PCI, BDDK, ISO…)</option>
+            <option data-i18n="opt.other">Not sure yet</option>
+          </select>
+        </label>
+        <label><span data-i18n="f.msg">Tell us about your project</span><textarea name="message"></textarea></label>
+        <label class="consent"><input type="checkbox" required><span data-i18n="f.consent">I agree that my information will be processed to respond to my request, in accordance with the privacy notice (KVKK / GDPR).</span></label>
+        <button class="btn btn-primary" type="submit" style="justify-self:start"><span data-i18n="f.send">Send request</span><svg width="18" height="18"><use href="#i-arrow"/></svg></button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="news">
+      <div><h4 data-i18n="nl.t">Subscribe to our security bulletin</h4><p data-i18n="nl.d">One short email a month: new vulnerabilities, attack trends and practical advice.</p></div>
+      <form id="newsForm" novalidate>
+        <input type="email" name="email" data-i18n-ph="nl.ph" placeholder="Your work email" aria-label="Email">
+        <button class="btn btn-primary" type="submit" data-i18n="nl.btn">Subscribe</button>
+        <p class="form-note" id="newsNote" role="status"></p>
+      </form>
+    </div>
+    <div class="foot">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><svg><use href="#logo-rev"/></svg><span>VANTHEX<small>Security</small></span></a>
+        <p data-i18n="ft.about">Offensive security services that help organisations find and fix weaknesses before they are exploited.</p>
+        <div class="social">
+          <a href="#" aria-label="LinkedIn"><svg width="15" height="15"><use href="#i-in"/></svg></a>
+          <a href="#" aria-label="X"><svg width="14" height="14"><use href="#i-x"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16"><use href="#i-yt"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5 data-i18n="pt.title">Penetration Testing</h5>
+        <ul>
+          <li><a href="services/internal-network.html" data-i18n="pt.int.t">Internal Network</a></li>
+          <li><a href="services/external-network.html" data-i18n="pt.ext.t">External Network</a></li>
+          <li><a href="services/web-application.html" data-i18n="pt.web.t">Web Application</a></li>
+          <li><a href="services/mobile-application.html" data-i18n="pt.mob.t">Mobile Application</a></li>
+          <li><a href="services/api-security.html" data-i18n="pt.api.t">API Security</a></li>
+          <li><a href="services/cloud-security.html" data-i18n="pt.cld.t">Cloud Security</a></li>
+          <li><a href="services/wireless-network.html" data-i18n="pt.wif.t">Wireless Network</a></li>
+          <li><a href="services/dos-ddos.html" data-i18n="pt.dos.t">DoS / DDoS Resilience</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="se.title">Social Engineering &amp; Awareness</h5>
+        <ul>
+          <li><a href="services/phishing-simulation.html" data-i18n="se.ph.t">Phishing Simulation</a></li>
+          <li><a href="services/spear-phishing.html" data-i18n="se.sp.t">Spear Phishing</a></li>
+          <li><a href="services/vishing.html" data-i18n="se.vi.t">Vishing &amp; Pretexting</a></li>
+          <li><a href="services/security-awareness-training.html" data-i18n="se.aw.t">Awareness Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="ft.co">Company</h5>
+        <ul>
+          <li><a href="#compliance" data-i18n="nav.comp">Compliance</a></li>
+          <li><a href="#industries" data-i18n="nav.ind">Industries</a></li>
+          <li><a href="#resources" data-i18n="nav.res">Resources</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="downloads/Vanthex_Service-Catalogue_EN.pdf" data-href-en="downloads/Vanthex_Service-Catalogue_EN.pdf" data-href-tr="downloads/Vanthex_Hizmet-Katalogu_TR.pdf" download data-i18n="dl.short">Service catalogue (PDF)</a></li>
+          <li><a href="#" data-i18n="ft.privacy">Privacy Notice (KVKK)</a></li>
+          <li><a href="#" data-i18n="ft.cookie">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year"></span> Vanthex Security. <span data-i18n="ft.rights">All rights reserved.</span></span>
+      <span data-i18n="ft.auth">All testing is performed only with written authorisation.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var TR = /*TR-START*/{
+  "nav.services":"Hizmetler","nav.comp":"Uyumluluk","nav.ind":"Sektörler","nav.res":"Kaynaklar","nav.contact":"İletişim","nav.cta":"Teklif Alın","nav.more":"Diğer",
+  "mega.ft":"Hangi teste ihtiyacınız olduğundan emin değil misiniz?","mega.fd":"Ortamınızdan bahsedin; ücretsiz 30 dakikalık bir görüşmede doğru kapsamı önerelim.","mega.reg":"Mevzuata Göre",
+  "reg.bddk.s":"BDDK (Bankacılık)","reg.cb.s":"CBDDO Bilgi Güvenliği Rehberi","reg.kvkk.s":"KVKK / GDPR",
+  "hero.eyebrow":"Ofansif güvenlik hizmetleri","hero.t1":"Zafiyetlerinizi","hero.t2":"saldırganlardan önce bulun.",
+  "hero.lead":"Gerçek bir saldırganın sisteminize nasıl sızacağını gösteren sızma testi ve sosyal mühendislik değerlendirmeleri; ekibinize ise önceliklendirilmiş, net bir iyileştirme yol haritası.",
+  "hero.cta1":"Uzmanla görüşün","hero.cta2":"Hizmetleri inceleyin","hero.b1":"Manuel, uzman odaklı testler","hero.b2":"Ücretsiz doğrulama testi","hero.b3":"Standartlara uyumlu raporlama",
+  "map.int":"İç Ağ","map.ext":"Dış Ağ","map.web":"Web Uygulama","map.mob":"Mobil","map.cld":"Bulut","map.ph":"Oltalama","map.sp":"Hedefli Oltalama",
+  "pt.wif.t":"Kablosuz Ağ","pt.wif.d":"Menzildeki bir saldırganın Wi-Fi üzerinden ağınıza girip giremeyeceğini test eder.",
+  "pt.wif.l1":"WPA2/WPA3 ve 802.1X saldırıları","pt.wif.l2":"Evil twin ve izinsiz erişim noktaları","pt.wif.l3":"Misafir ağı izolasyonu",
+  "pt.dos.t":"DoS / DDoS Dayanıklılık","pt.dos.d":"Servislerinizin yük altında nasıl dayandığını gösteren kontrollü saldırı simülasyonları.",
+  "pt.dos.l1":"Hacim ve protokol tabanlı saldırılar","pt.dos.l2":"Uygulama katmanı (L7) saldırıları","pt.dos.l3":"DDoS koruması ve atlatma kontrolleri",
+  "se.aw.t":"Farkındalık Eğitimi","se.aw.d":"Oltalama ve parola güvenliği üzerine quiz'li, senaryo tabanlı canlı eğitim.",
+  "se.aw.l1":"Gerçek vakalar ve canlı gösterimler","se.aw.l2":"Oltalama, MFA ve parola güvenliği","se.aw.l3":"Quiz ve denetim kanıtı (PCI DSS 12.6)","strip.t":"Uyumlu olduğumuz metodolojiler",
+  "std.1":"Web, API ve mobil testleri","std.2":"Test yürütme standardı","std.3":"Saldırgan taktik ve teknikleri","std.4":"Teknik test rehberi","std.5":"Zafiyet puanlama","std.6":"TSE sızma testi standardı","more":"Detaylı bilgi",
+  "svc.kicker":"Hizmetlerimiz","svc.title":"Tüm saldırı yüzeyiniz için güvenlik testleri","svc.lead":"Ağ sınırınızdan çalışanlarınıza kadar, saldırganların gerçekten kullandığı yolları test ediyoruz.",
+  "pt.title":"Sızma Testi","pt.lead":"Ortamınıza göre uyarlanan siyah, gri ve beyaz kutu değerlendirmeler.",
+  "pt.int.t":"İç Ağ (Internal)","pt.int.d":"Ağınıza erişim sağlamış bir saldırganı veya kötü niyetli bir çalışanı simüle eder.",
+  "pt.int.l1":"Active Directory saldırıları","pt.int.l2":"Yatay hareket ve yetki yükseltme","pt.int.l3":"Ağ segmentasyonu incelemesi",
+  "pt.ext.t":"Dış Ağ (External)","pt.ext.d":"İnternete açık tüm varlıklarınızı, dışarıdaki bir saldırganın gözünden test eder.",
+  "pt.ext.l1":"Saldırı yüzeyi keşfi","pt.ext.l2":"Güvenlik duvarı, VPN ve e-posta ağ geçitleri","pt.ext.l3":"Açık servisler ve yanlış yapılandırmalar",
+  "pt.web.t":"Web Uygulaması","pt.web.d":"Web uygulamalarınızın OWASP Top 10 ve iş mantığı hatalarına karşı derinlemesine testi.",
+  "pt.web.l1":"Kimlik doğrulama ve oturum yönetimi","pt.web.l2":"Enjeksiyon, XSS, SSRF","pt.web.l3":"İş mantığının kötüye kullanımı",
+  "pt.mob.t":"Mobil Uygulama","pt.mob.d":"OWASP MASVS temelli iOS ve Android testleri; uygulama dosyasından arka uca kadar.",
+  "pt.mob.l1":"Statik ve dinamik analiz","pt.mob.l2":"Güvensiz veri saklama","pt.mob.l3":"Sertifika sabitleme ve root/jailbreak atlatma",
+  "pt.api.t":"API Güvenliği","pt.api.d":"OWASP API Security Top 10 ile uyumlu REST, GraphQL ve SOAP testleri.",
+  "pt.api.l1":"Nesne ve fonksiyon düzeyinde yetkilendirme hataları","pt.api.l2":"Hız sınırlama ve toplu atama","pt.api.l3":"Token ve anahtar yönetimi",
+  "pt.cld.t":"Bulut Güvenliği","pt.cld.d":"AWS, Azure ve Google Cloud için yapılandırma ve saldırı yolu incelemesi.",
+  "pt.cld.l1":"IAM ve yetki yükseltme yolları","pt.cld.l2":"Depolama ve ağ maruziyeti","pt.cld.l3":"Konteyner ve Kubernetes güvenliği",
+  "se.title":"Sosyal Mühendislik ve Farkındalık","se.lead":"Çalışanlarınız da saldırı yüzeyinizin bir parçası. Farkındalığı ölçüyor ve güçlendiriyoruz.",
+  "se.ph.t":"Oltalama (Phishing) Simülasyonu","se.ph.d":"Tıklama, kimlik bilgisi girme ve bildirme oranlarını ölçen gerçekçi e-posta kampanyaları.",
+  "se.ph.l1":"Özel senaryolar ve açılış sayfaları","se.ph.l2":"Departman bazında metrikler","se.ph.l3":"Gelişimi izlemek için tekrarlı kampanyalar",
+  "se.sp.t":"Hedefli Oltalama (Spear Phishing)","se.sp.d":"Açık kaynak istihbaratıyla hazırlanan, kritik rollere yönelik hedefli kampanyalar.",
+  "se.sp.l1":"OSINT tabanlı senaryolar","se.sp.l2":"Yönetici ve finans ekiplerine yönelik","se.sp.l3":"E-posta güvenlik kontrollerinin testi",
+  "se.vi.t":"Vishing ve Senaryo Tabanlı Testler","se.vi.d":"Yardım masası ve kimlik doğrulama süreçlerini test eden telefon ve yüz yüze senaryolar.",
+  "se.vi.l1":"Yardım masası taklidi","se.vi.l2":"Kimlik doğrulama kontrolleri","se.vi.l3":"Farkındalık eğitimi ve rapor",
+  "comp.kicker":"Uyumluluk","comp.title":"Mevzuat yükümlülüklerinizi destekleyen testler",
+  "comp.lead":"Pek çok düzenleme düzenli sızma testi yapılmasını şart koşar. Her projeyi buna göre kapsamlandırır, raporu denetimde kanıt olarak kullanılabilecek şekilde yapılandırırız.",
+  "reg.pci.t":"Ödeme kartı endüstrisi","reg.pci.d":"Kart sahibi veri ortamları için iç ağ, dış ağ ve segmentasyon testleri.",
+  "reg.iso.t":"Bilgi güvenliği yönetim sistemi","reg.iso.d":"BGYS kontrolleriniz ve sertifikasyon denetimleri için teknik zafiyet kanıtı.",
+  "reg.bddk.t":"Bankacılık düzenlemeleri","reg.bddk.d":"Bankalar ve finans kuruluşları için periyodik sızma testleri ve raporlama.",
+  "reg.cb.t":"Bilgi ve İletişim Güvenliği Rehberi","reg.cb.d":"Kamu kurumları ve kritik altyapılar için Cumhurbaşkanlığı Dijital Dönüşüm Ofisi rehberini destekleyen testler.",
+  "reg.kvkk.t":"Kişisel verilerin korunması","reg.kvkk.d":"Kişisel verileri korumak için aldığınız teknik tedbirlerin kanıtı.",
+  "reg.swift.t":"SWIFT Müşteri Güvenlik Programı","reg.swift.d":"SWIFT ile ilişkili altyapınızın senaryo bazlı testi.",
+  "reg.dora.t":"AB Dijital Operasyonel Dayanıklılık Yasası","reg.dora.d":"AB'de faaliyet gösteren finans kuruluşları için dayanıklılık testleri.",
+  "reg.tse.t":"TSE sızma testi standartları","reg.tse.d":"TS 13638 gerekliliklerine uygun raporlama.",
+  "comp.note":"Kapsam ve sıklık, ilgili düzenlemeye ve kurumunuza göre değişir; gereklilikleri kapsam görüşmesinde sizinle birlikte netleştiririz.",
+  "pr.kicker":"Nasıl çalışıyoruz","pr.title":"Kapsamdan doğrulama testine, PTES temelli bir süreç","pr.lead":"Her sızma testi, Penetration Testing Execution Standard'ın (PTES) yedi aşamasını izler; bulguları giderdikten sonra da doğrulama testi yapılır. Sonuçlar tekrarlanabilir, karşılaştırılabilir ve denetime hazırdır.",
+  "pr.p1.t":"Kapsam ve yetkilendirme","pr.p1.d":"Teste başlamadan önce kapsam, test kuralları, zaman pencereleri, iletişim kişileri ve yazılı yetkilendirme belirlenir.",
+  "pr.p2.t":"İstihbarat toplama","pr.p2.d":"Hedefler hakkında açık kaynaklardan ve aktif keşifle bilgi toplarız.",
+  "pr.p3.t":"Tehdit modelleme","pr.p3.d":"Kritik varlıklarınızı ve onlara ulaşabilecek en olası saldırganları ve yolları belirleriz.",
+  "pr.p4.t":"Zafiyet analizi","pr.p4.d":"Otomatik ve manuel testlerle zafiyetleri ortaya çıkarır, yanlış pozitifleri elle ayıklarız.",
+  "pr.p5.t":"İstismar","pr.p5.d":"Doğrulanan zafiyetler gerçek etkiyi kanıtlamak için güvenli şekilde istismar edilir. Kritik bulgular anında bildirilir.",
+  "pr.p6.t":"İstismar sonrası","pr.p6.d":"Ele geçirmenin değerini ölçeriz: veri erişimi, yetki yükseltme ve daha ileriye hareket imkânı.",
+  "pr.p7.t":"Raporlama","pr.p7.d":"Yönetim için yönetici özeti, ekibiniz için çözüm önerili ayrıntılı teknik bulgular.",
+  "pr.p8.k":"Vanthex · Dahil","pr.p8.t":"Doğrulama testi","pr.p8.d":"Düzeltmelerinizin ardından her bulguyu yeniden doğrular, güncel raporu ek ücret olmadan teslim ederiz.",
+  "ind.kicker":"Sektörler","ind.title":"Sektörünüzün risklerine göre uyarlanmış testler","ind.lead":"Her sektörün kendi sistemleri, tehditleri ve düzenleyicileri vardır. Senaryoları bunlara göre planlarız.",
+  "ind.fin":"Bankacılık ve Finans","ind.energy":"Enerji ve Kritik Altyapı","ind.tel":"Telekomünikasyon","ind.tech":"Teknoloji ve SaaS","ind.health":"Sağlık","ind.pub":"Kamu","ind.ecom":"Perakende ve E-Ticaret","ind.mfg":"Üretim ve Sanayi",
+  "why.kicker":"Neden biz","why.title":"Tarama çıktısı değil, üzerinde aksiyon alınabilir bulgular","why.lead":"İşletmeniz için gerçek riske odaklanıyor, sorun giderilene kadar yanınızda oluyoruz.",
+  "why.i1.t":"Önce manuel test","why.i1.d":"Otomatik araçlar işimizi destekler; zafiyetleri zincirleyen deneyimli test uzmanlarının yerini tutmaz.",
+  "why.i2.t":"Net ve önceliklendirilmiş raporlar","why.i2.d":"Her bulgu risk derecesi, kanıt, iş etkisi ve somut çözüm adımları içerir.",
+  "why.i3.t":"Doğrulama testi dahil","why.i3.d":"Düzeltmelerinizi ek ücret olmadan doğrularız; bulguları güvenle kapatırsınız.",
+  "why.i4.t":"Gizlilik esaslı çalışma","why.i4.d":"Standart gizlilik sözleşmesi, şifreli veri işleme ve proje sonunda test verilerinin güvenli imhası.",
+  "res.kicker":"Kaynak kütüphanesi","res.title":"Sahadan içgörüler","res.all":"Tüm içeriklere göz atın","res.read":"Oku",
+  "res.r1.k":"Rapor","res.r1.t":"Sızma testlerimizde en sık karşılaştığımız bulgular","res.r1.d":"En sık gördüğümüz zafiyetlere ve nasıl giderileceklerine anonimleştirilmiş bir bakış.",
+  "res.r2.k":"Blog","res.r2.t":"Oltalama simülasyonu sonuçları nasıl okunur?","res.r2.d":"Tıklama oranı tek ölçüt değil. Bunun yerine neyi ölçmelisiniz?",
+  "res.r3.k":"Bülten","res.r3.t":"Aylık güvenlik bülteni","res.r3.d":"Geçen ayın kritik zafiyetleri ve saldırı trendleri, tek sayfada.",
+  "band.t":"Nereden başlayacağınızdan emin değil misiniz?","band.d":"Ücretsiz bir kapsam görüşmesi planlayın; riskinize ve bütçenize uygun değerlendirmeyi birlikte seçelim.","band.cta":"Görüşme planlayın",
+  "ct.kicker":"İletişim","ct.title":"Güvenliğinizi konuşalım","ct.lead":"Ortamınızdan bahsedin; bir iş günü içinde size özel teklifle dönüş yapalım.",
+  "ct.office":"İstanbul ofisi","ct.addr":"İstanbul, Türkiye",
+  "f.name":"Ad Soyad","f.company":"Şirket","f.email":"Kurumsal e-posta","f.phone":"Telefon","f.service":"İlgilendiğiniz hizmet","f.msg":"Projenizden bahsedin",
+  "f.consent":"Bilgilerimin talebime yanıt verilmesi amacıyla aydınlatma metni (KVKK / GDPR) kapsamında işlenmesini kabul ediyorum.","f.send":"Talebi gönder",
+  "f.ok":"Teşekkürler! Talebiniz alındı, en kısa sürede dönüş yapacağız.","f.err":"Lütfen ad, geçerli bir e-posta girin ve onay kutusunu işaretleyin.",
+  "opt.int":"İç Ağ Sızma Testi","opt.ext":"Dış Ağ Sızma Testi","opt.web":"Web Uygulama Sızma Testi","opt.mob":"Mobil Uygulama Sızma Testi","opt.api":"API Güvenlik Testi","opt.cld":"Bulut Güvenlik Değerlendirmesi","opt.wif":"Kablosuz Ağ Sızma Testi","opt.dos":"DoS / DDoS Dayanıklılık Testi","opt.aw":"Bilgi Güvenliği Farkındalık Eğitimi","opt.se":"Sosyal Mühendislik / Oltalama","opt.comp":"Mevzuat kaynaklı test (PCI, BDDK, ISO…)","opt.other":"Henüz emin değilim","dl.cat":"İndir","dl.title":"Hizmet Kataloğu 2026","dl.sub":"12 hizmet, metodoloji ve uyum bilgileri 18 sayfada","dl.short":"Hizmet kataloğu (PDF)",
+  "nl.t":"Güvenlik bültenimize abone olun","nl.d":"Ayda bir kısa e-posta: yeni zafiyetler, saldırı trendleri ve pratik öneriler.","nl.ph":"Kurumsal e-posta adresiniz","nl.btn":"Abone ol",
+  "nl.ok":"Teşekkürler, aboneliğiniz alındı.","nl.err":"Lütfen geçerli bir e-posta adresi girin.",
+  "ft.about":"Kurumların zafiyetlerini istismar edilmeden önce bulup gidermesine yardımcı olan ofansif güvenlik hizmetleri.",
+  "ft.co":"Kurumsal","ft.privacy":"KVKK Aydınlatma Metni","ft.cookie":"Çerez Politikası","ft.rights":"Tüm hakları saklıdır.","ft.auth":"Tüm testler yalnızca yazılı yetkilendirme ile gerçekleştirilir."
+}/*TR-END*/;
+var PAGE_META = {
+  en:{title:"Vanthex Security | Penetration Testing & Social Engineering",desc:"Penetration testing and social engineering assessments: internal, external, web, mobile, API and cloud."},
+  tr:{title:"Vanthex Security | Sızma Testi ve Sosyal Mühendislik",desc:"Sızma testi ve sosyal mühendislik hizmetleri: iç ağ, dış ağ, web, mobil, API ve bulut."}
+};
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

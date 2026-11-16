@@ -1,0 +1,6 @@
+# Rejected design alternatives (kept locally, not published)
+alternatifler/
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
