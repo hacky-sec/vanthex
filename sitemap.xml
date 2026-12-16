@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/internal-network.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/internal-network.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/ic-ag-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/internal-network.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/ic-ag-sizma-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/internal-network.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/ic-ag-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/internal-network.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/external-network.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/external-network.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/dis-ag-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/external-network.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/dis-ag-sizma-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/external-network.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/dis-ag-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/external-network.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/web-application.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/web-application.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/web-uygulama-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/web-application.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/web-uygulama-sizma-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/web-application.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/web-uygulama-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/web-application.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/mobile-application.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/mobile-application.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/mobil-uygulama-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/mobile-application.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/mobil-uygulama-sizma-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/mobile-application.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/mobil-uygulama-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/mobile-application.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/api-security.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/api-security.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/api-guvenlik-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/api-security.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/api-guvenlik-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/api-security.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/api-guvenlik-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/api-security.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/cloud-security.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/cloud-security.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/bulut-guvenlik-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/cloud-security.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/bulut-guvenlik-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/cloud-security.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/bulut-guvenlik-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/cloud-security.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/wireless-network.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/wireless-network.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/kablosuz-ag-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/wireless-network.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/kablosuz-ag-sizma-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/wireless-network.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/kablosuz-ag-sizma-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/wireless-network.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/dos-ddos.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/dos-ddos.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/ddos-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/dos-ddos.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/ddos-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/dos-ddos.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/ddos-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/dos-ddos.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/phishing-simulation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/phishing-simulation.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/oltalama-simulasyonu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/phishing-simulation.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/oltalama-simulasyonu.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/phishing-simulation.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/oltalama-simulasyonu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/phishing-simulation.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/spear-phishing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/spear-phishing.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/hedefli-oltalama-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/spear-phishing.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/hedefli-oltalama-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/spear-phishing.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/hedefli-oltalama-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/spear-phishing.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/vishing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/vishing.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/vishing-sosyal-muhendislik-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/vishing.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/vishing-sosyal-muhendislik-testi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/vishing.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/vishing-sosyal-muhendislik-testi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/vishing.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/services/security-awareness-training.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/security-awareness-training.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/bilgi-guvenligi-farkindalik-egitimi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/security-awareness-training.html"/>
+  </url>
+  <url>
+    <loc>https://hacky-sec.github.io/vanthex/tr/hizmetler/bilgi-guvenligi-farkindalik-egitimi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hacky-sec.github.io/vanthex/services/security-awareness-training.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hacky-sec.github.io/vanthex/tr/hizmetler/bilgi-guvenligi-farkindalik-egitimi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hacky-sec.github.io/vanthex/services/security-awareness-training.html"/>
+  </url>
+</urlset>

@@ -1,4 +1,8 @@
-/* Generates services/<slug>.html from _build/services.js.
+/* Generates the whole site in two languages:
+     index.html (head block refreshed in place) and services/<slug>.html   English
+     tr/index.html and tr/hizmetler/<slug>.html                             Turkish
+     sitemap.xml
+   Service text comes from _build/services.js, addresses and search texts from _build/site.config.js.
    Header, footer, icon sprite and the shared Turkish dictionary are taken from index.html,
    so changes made there flow into every service page on the next build.
    Usage (from the kurumsal-site folder):  node _build/build.js */
@@ -29,6 +33,7 @@ const baseTR = new Function("return " + between(index, "/*TR-START*/", "/*TR-END
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const BASE_L = require("./labels.js");
+const seo = require("./seo.js");
 
 const bySlug = Object.fromEntries(services.map(s => [s.slug, s]));
 function related(s) {
@@ -51,7 +56,7 @@ function page(s) {
 
   const scope = en.scope.map((it, i) => `
             <div class="scope-item"><span class="ic"><svg width="18" height="18"><use href="#i-check"/></svg></span><div>${t(`s.sc.${i}.t`, it[0], tr.scope[i][0], "h4")}${t(`s.sc.${i}.d`, it[1], tr.scope[i][1], "p")}</div></div>`).join("");
-  const tag = i => s.ptes && s.ptes[i] ? `<span class="ptes-tag">PTES · ${esc(s.ptes[i])}</span>` : "";
+  const tag = i => s.ptes && s.ptes[i] ? `<span class="ptes-tag" lang="en">PTES · ${esc(s.ptes[i])}</span>` : "";
   const method = en.method.map((it, i) => `
             <li><div class="tl-head">${t(`s.m.${i}.t`, it[0], tr.method[i][0], "h4")}${tag(i)}</div>${t(`s.m.${i}.d`, it[1], tr.method[i][1], "p")}</li>`).join("");
   const ptesNote = s.ptes ? `
@@ -78,15 +83,13 @@ function page(s) {
             <span class="more"><span data-i18n="more">Learn more</span><svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </a>`).join("");
 
-  const meta = { en: { title: `${en.title} | Vanthex Security`, desc: en.short }, tr: { title: `${tr.title} | Vanthex Security`, desc: tr.short } };
 
   const body = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(meta.en.title)}</title>
-<meta name="description" content="${esc(en.short)}">
+<!--SEO-START--><!--SEO-END-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -198,19 +201,24 @@ ${header}
 
 ${footer}
 
-<script>
-var TR = ${JSON.stringify(T)};
-var PAGE_META = ${JSON.stringify(meta)};
-</script>
 <script src="../assets/app.js"></script>
 </body>
 </html>
 `;
-  return body;
+  return { html: body, T };
 }
 
-fs.mkdirSync(path.join(root, "services"), { recursive: true });
-for (const s of services) {
-  fs.writeFileSync(path.join(root, "services", s.slug + ".html"), page(s));
-  console.log("services/" + s.slug + ".html");
-}
+const write = (rel, text) => {
+  const f = path.join(root, rel.endsWith("/") || rel === "" ? rel + "index.html" : rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, text);
+  console.log(path.relative(root, f).split(path.sep).join("/"));
+};
+const publish = (slug, html, T, s) => {
+  write(seo.pathOf(slug, "en"), seo.finish(html, slug, "en", s));
+  write(seo.pathOf(slug, "tr"), seo.toTurkish(html, slug, T, s));
+};
+publish(null, index, baseTR);
+for (const s of services) { const p = page(s); publish(s.slug, p.html, p.T, s); }
+write("sitemap.xml", seo.sitemap(services.map(s => s.slug)));
+write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${seo.cfg.base}sitemap.xml\n`);

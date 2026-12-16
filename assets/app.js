@@ -1,43 +1,19 @@
-/* Vanthex Security – shared page behaviour (language switch, menus, forms, hero animation).
-   Each page defines `var TR = {...}` (Turkish text) and `var PAGE_META` before loading this file.
-   English text lives in the HTML itself and is captured on load. */
+/* Vanthex Security – shared page behaviour (language memory, menus, forms, hero animation).
+   Every page exists in English and Turkish at its own address (see _build/seo.js); Turkish pages
+   define `var MSG = {...}` with the Turkish form messages before loading this file. */
 (function () {
-  const TR = window.TR || {};
-  const EN = {
+  const MSG = Object.assign({
     "f.ok": "Thank you! Your request has been received and we'll be in touch shortly.",
     "f.err": "Please enter your name, a valid email and tick the consent box.",
     "nl.ok": "Thanks, you're subscribed.",
     "nl.err": "Please enter a valid email address."
-  };
-  document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in EN)) EN[el.dataset.i18n] = el.innerHTML; });
-  document.querySelectorAll("[data-i18n-ph]").forEach(el => { EN[el.dataset.i18nPh] = el.placeholder; });
-  const DICT = { en: EN, tr: TR };
-  const META = window.PAGE_META || {};
-  let current = "en";
+  }, window.MSG);
 
-  function setLang(lang) {
-    if (!DICT[lang]) lang = "en";
-    current = lang;
-    const d = DICT[lang];
-    document.querySelectorAll("[data-i18n]").forEach(el => { const v = d[el.dataset.i18n]; if (v !== undefined) el.innerHTML = v; });
-    document.querySelectorAll("[data-i18n-ph]").forEach(el => { const v = d[el.dataset.i18nPh]; if (v !== undefined) el.placeholder = v; });
-    // Language-specific links (e.g. the catalogue PDF): data-href-en / data-href-tr
-    document.querySelectorAll("[data-href-" + lang + "]").forEach(el => el.setAttribute("href", el.getAttribute("data-href-" + lang)));
-    document.documentElement.lang = lang;
-    if (META[lang]) {
-      document.title = META[lang].title;
-      const md = document.querySelector('meta[name="description"]');
-      if (md) md.setAttribute("content", META[lang].desc);
-    }
-    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    ["formNote", "newsNote"].forEach(id => { const n = document.getElementById(id); if (n) n.textContent = ""; });
-    try { localStorage.setItem("lang", lang); } catch (e) {}
-  }
-  window.setLang = setLang;
-  window.I18N = DICT;
-  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-  let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
-  setLang(saved || "en");
+  /* Language links: remember the choice (English pages send a returning Turkish visitor on) and keep the section */
+  document.querySelectorAll(".lang a").forEach(a => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {}
+    a.href = a.getAttribute("href").split("#")[0] + location.hash;
+  }));
 
   /* Mobile menu */
   const menuBtn = document.querySelector(".menu-btn"), menu = document.getElementById("mobileMenu");
@@ -53,7 +29,7 @@
   function say(id, ok, okKey, errKey) {
     const n = document.getElementById(id);
     n.style.color = ok ? "var(--accent)" : "var(--danger)";
-    n.textContent = DICT[current][ok ? okKey : errKey] || EN[ok ? okKey : errKey];
+    n.textContent = MSG[ok ? okKey : errKey];
   }
   const cf = document.getElementById("contactForm");
   if (cf) cf.addEventListener("submit", e => {

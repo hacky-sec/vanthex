@@ -48,8 +48,8 @@ a:hover .more svg,.more:hover svg{transform:translateX(3px)}
 .social a{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:var(--muted)}
 .social a:hover{background:#fff;color:var(--navy)}
 .lang{display:flex;border:1px solid var(--border);border-radius:999px;padding:2px;background:#fff}
-.lang button{border:0;background:transparent;font:600 11.5px Inter,sans-serif;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer;letter-spacing:.04em}
-.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.lang a{text-decoration:none;font:600 11.5px Inter,sans-serif;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer;letter-spacing:.04em}
+.lang a[aria-current="true"]{background:var(--navy);color:#fff}
 
 /* Header + mega menu */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--border)}
